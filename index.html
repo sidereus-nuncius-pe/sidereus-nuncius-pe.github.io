@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Asociación Sidereus Nuncius · Ciencia, Tecnología y Sociedad desde el Perú</title>
+  <meta name="claude:search" content="Sitio web de Sidereus Nuncius, comunidad peruana de ciencia, tecnología y sociedad: portada con constelación de disciplinas, misión, valores, servicios, proyectos, equipo con fotos, aliados y Encuentros CTS Perú. Diseño nocturno azul con dorado y acentos de color.">
   <meta name="description" content="Asociación civil sin fines de lucro dedicada a la investigación en Ciencia, Tecnología y Sociedad (CTS), innovación responsable, gobernanza de la ciencia y ciencia abierta en el Perú.">
   
   <!-- Vista previa al compartir el enlace en redes (WhatsApp, LinkedIn, X, etc.) -->
   <meta property="og:title" content="Asociación Sidereus Nuncius">
   <meta property="og:description" content="Investigación CTS, innovación responsable y ciencia abierta desde el Perú.">
   <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="es" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
   <!-- Opcional para GitHub Pages: sube una imagen (1200x630 px) a /img/og-portada.jpg y descomenta la siguiente línea -->
   <!-- <meta property="og:image" content="img/og-portada.jpg"> -->
 
@@ -225,6 +228,18 @@
 
     .nav ul a:hover {
       color: var(--oro);
+    }
+
+    .nav ul a.idioma {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav ul a.idioma:hover {
+      border-color: var(--oro);
     }
 
     .menu-btn {
@@ -972,6 +987,13 @@
       .nav ul li:last-child a {
         border-bottom: none;
       }
+
+      .nav ul a.idioma {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      }
     }
 
     @media (max-width: 600px) {
@@ -1026,6 +1048,7 @@
       <li><a href="#equipo">Equipo</a></li>
       <li><a href="#encuentros">Encuentros</a></li>
       <li><a href="#contacto">Contacto</a></li>
+      <li><a href="en.html" class="idioma" lang="en" hreflang="en" aria-label="Read this page in English">EN</a></li>
     </ul>
   </nav>
 </header>
@@ -1131,7 +1154,7 @@
         <li><b>2017</b> — El 14 de setiembre constituimos formalmente la asociación «Sidereus Nuncius. Comunidad Peruana de Ciencia, Tecnología y Sociedad» para darle personería jurídica al grupo.</li>
         <li><b>De la teoría a la acción</b> — Junto a colectivos como Lima Makers, organizamos eventos donde el arte, el diseño y la tecnología acercan la ciencia al público general.</li>
         <li><b>2018 y 2021</b> — I y II Encuentro CTS Perú, que reunieron a jóvenes investigadores y nos conectaron con redes internacionales.</li>
-        <li><b>2026</b> — III Encuentro CTS Perú (PUCP, 26–28 de agosto) y lanzamiento público de la Red CTS Perú.</li>
+        <li><b>2026</b> — III Encuentro CTS Perú (PUCP, 26–28 de agosto) y lanzamiento público de la <a href="https://sidereus-nuncius-pe.github.io/red-cts-peru/">Red CTS Perú</a>.</li>
       </ul>
     </div>
 
@@ -1212,6 +1235,7 @@
         <span class="estado">Red</span>
         <h3>Red CTS Perú</h3>
         <p>Red que articula a investigadores, estudiantes y profesionales que trabajan en estudios sociales de la ciencia y la tecnología en el país. Lanzada públicamente en 2026.</p>
+        <a class="mas" href="https://sidereus-nuncius-pe.github.io/red-cts-peru/">Conoce a los miembros de la red →</a>
       </div>
       <div class="tarjeta proyecto">
         <span class="estado">Investigación</span>
@@ -1234,17 +1258,17 @@
 
     <div class="rejilla r4">
       <div class="tarjeta persona">
-        <div class="foto">SZ</div>
+        <img class="foto" src="foto-sebastian-zarate.jpg" alt="Sebastián Zárate" loading="lazy">
         <h3>Sebastián Zárate</h3>
         <p>Coordinación general</p>
       </div>
       <div class="tarjeta persona">
-        <div class="foto">JD</div>
+        <img class="foto" src="foto-juan-diego-garcia.jpg" alt="Juan Diego García" loading="lazy">
         <h3>Juan Diego García</h3>
         <p>Investigación e Incidencia</p>
       </div>
       <div class="tarjeta persona">
-        <div class="foto">LR</div>
+        <img class="foto" src="foto-luis-romero.jpg" alt="Luis Romero" loading="lazy">
         <h3>Luis Romero</h3>
         <p>Investigación e Incidencia</p>
       </div>
@@ -1259,7 +1283,7 @@
         <p>Desarrollo Organizacional</p>
       </div>
       <div class="tarjeta persona">
-        <div class="foto">EV</div>
+        <img class="foto" src="foto-esteban-vidal.jpg" alt="Esteban Vidal" loading="lazy">
         <h3>Esteban Vidal</h3>
         <p>Comunicaciones e Imagen Institucional</p>
       </div>

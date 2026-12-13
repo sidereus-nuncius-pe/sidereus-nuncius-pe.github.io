@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidereus Nuncius · Science, Technology and Society from Peru</title>
+  <meta name="claude:search" content="English version of the Sidereus Nuncius website, a Peruvian science, technology and society community: constellation hero, mission, values, services, projects, team, partners and Peruvian STS Meetings.">
+  <meta name="description" content="Peruvian community of Science, Technology and Society (STS): research, training and networks for responsible innovation, science governance and open science in Peru.">
+  
+  <!-- Vista previa al compartir el enlace en redes (WhatsApp, LinkedIn, X, etc.) -->
+  <meta property="og:title" content="Sidereus Nuncius · Peruvian STS Community">
+  <meta property="og:description" content="STS research, responsible innovation and open science from Peru.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="es" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <!-- Opcional para GitHub Pages: sube una imagen (1200x630 px) a /img/og-portada.jpg y descomenta la siguiente línea -->
+  <!-- <meta property="og:image" content="img/og-portada.jpg"> -->
+
+  <!-- Tipografías institucionales: Fraunces (editorial) + Inter (lectura clara) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       VARIABLES DE IDENTIDAD VISUAL
+       ========================================================================= */
+    :root {
+      --noche: #0f1b33;
+      --noche-2: #1a2a4a;
+      --oro: #d9a441;
+      --oro-suave: #f3e3c0;
+      --coral: #e4572e;
+      --turquesa: #2a9d8f;
+      --violeta: #6c5ce7;
+      --crema: #faf7f0;
+      --texto: #1f2430;
+      --gris: #525969;
+      --borde: #e5dfd2;
+      --radio: 14px;
+      --ancho: 1100px;
+    }
+
+    /* =========================================================================
+       BASE Y TIPOGRAFÍA
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background-color: var(--crema);
+      /* Retícula sutil tipo carta celeste */
+      background-image: radial-gradient(rgba(15, 27, 51, 0.07) 1px, transparent 1.2px);
+      background-size: 26px 26px;
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
+      margin-bottom: 18px;
+      color: var(--noche);
+    }
+
+    h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--coral);
+    }
+
+    h3.subseccion {
+      margin: 56px 0 18px;
+      color: var(--noche);
+      font-size: 1.45rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 27, 51, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Transiciones y foco accesible para navegación por teclado */
+    a, button, .btn, .tarjeta, .mencion, .encuentro {
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    :is(a, button, .btn, .mencion):focus-visible {
+      outline: 2px solid var(--oro);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .contenedor {
+      width: min(var(--ancho), 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .fondo-blanco {
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid rgba(229, 223, 210, 0.7);
+      border-bottom: 1px solid rgba(229, 223, 210, 0.7);
+    }
+
+    .etiqueta {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--oro);
+      margin-bottom: 10px;
+    }
+
+    .etiqueta::before {
+      content: "✦ ";
+      color: var(--coral);
+    }
+
+    .oscuro .etiqueta::before,
+    .portada .etiqueta::before {
+      color: var(--oro);
+    }
+
+    .intro {
+      max-width: 720px;
+      color: var(--gris);
+      margin-bottom: 40px;
+    }
+
+    .intro-compacta {
+      margin-bottom: 24px;
+    }
+
+    /* Marcador visual para datos que faltan completar en el repositorio */
+    .pendiente {
+      background: #fff3cd;
+      border: 1px dashed #c9a227;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+      color: #4a3b08;
+    }
+
+    /* =========================================================================
+       NAVEGACIÓN SUPERIOR
+       ========================================================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 27, 51, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Fraunces", serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .logo:hover {
+      color: var(--oro-suave);
+    }
+
+    .logo-estrella {
+      color: var(--oro);
+      font-size: 1.4rem;
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+    }
+
+    .nav ul a {
+      color: #d8deea;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      padding: 6px 2px;
+    }
+
+    .nav ul a:hover {
+      color: var(--oro);
+    }
+
+    .nav ul a.idioma {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav ul a.idioma:hover {
+      border-color: var(--oro);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1.35rem;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      border-color: var(--oro);
+      color: var(--oro);
+    }
+
+    /* =========================================================================
+       1. PORTADA Y CONSTELACIÓN SVG
+       ========================================================================= */
+    .portada {
+      position: relative;
+      background: radial-gradient(ellipse at 70% 20%, var(--noche-2), var(--noche) 72%);
+      color: #fff;
+      padding: 112px 0 100px;
+      overflow: hidden;
+    }
+
+    .portada::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 28% 68%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 44% 14%, #fff, transparent),
+        radial-gradient(1px 1px at 63% 48%, #fff, transparent),
+        radial-gradient(2px 2px at 82% 30%, var(--oro), transparent),
+        radial-gradient(1px 1px at 90% 76%, #fff, transparent),
+        radial-gradient(1px 1px at 6% 86%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 54% 88%, #fff, transparent),
+        radial-gradient(1px 1px at 74% 8%, #fff, transparent),
+        radial-gradient(1px 1px at 36% 40%, #fff, transparent);
+    }
+
+    .portada .contenedor {
+      position: relative;
+    }
+
+    .portada-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .portada h1 {
+      font-size: clamp(2.7rem, 6vw, 4.5rem);
+      letter-spacing: -0.015em;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    .portada h1 .subtitulo {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--oro-suave);
+      margin-top: 12px;
+    }
+
+    .portada p {
+      max-width: 620px;
+      color: #d2dae8;
+      font-size: 1.08rem;
+      margin-bottom: 34px;
+    }
+
+    .botones {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-oro {
+      background: var(--oro);
+      color: var(--noche);
+      border: 1.5px solid var(--oro);
+    }
+
+    .btn-oro:hover {
+      background: #e3b14f;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -8px rgba(217, 164, 65, 0.6);
+    }
+
+    .btn-borde {
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .btn-borde:hover {
+      border-color: var(--oro);
+      color: var(--oro-suave);
+      transform: translateY(-2px);
+    }
+
+    /* Constelación SVG */
+    .constelacion {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .constelacion .lineas line {
+      stroke: var(--oro);
+      stroke-opacity: 0.55;
+      stroke-width: 1.1;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: trazar 2.4s ease-out forwards;
+    }
+
+    .constelacion .lineas line:nth-child(n+7) {
+      stroke-opacity: 0.25;
+      stroke-dasharray: 3 5;
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+
+    .constelacion .orbita circle {
+      fill: none;
+      stroke: #fff;
+      stroke-opacity: 0.09;
+      stroke-dasharray: 2 6;
+    }
+
+    .constelacion .estrellas circle {
+      fill: #fff;
+    }
+
+    .constelacion .tw {
+      fill: var(--col);
+      filter: drop-shadow(0 0 8px var(--col));
+      animation: titilar 3.6s ease-in-out infinite;
+    }
+
+    .constelacion .centro {
+      fill: var(--oro);
+      filter: drop-shadow(0 0 18px var(--oro));
+    }
+
+    .constelacion text {
+      fill: #eef2f9;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+    }
+
+    @keyframes trazar {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes titilar {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Cifras clave */
+    .cifras {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 68px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 32px;
+    }
+
+    .cifras strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 2.1rem;
+      color: var(--oro);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cifras span {
+      color: #b8c2d6;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      display: block;
+    }
+
+    /* =========================================================================
+       BANDA DE DISCIPLINAS EN MOVIMIENTO
+       ========================================================================= */
+    .banda {
+      background: var(--coral);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 15px 0;
+      border-top: 3px solid var(--oro);
+      border-bottom: 1px solid rgba(15, 27, 51, 0.15);
+    }
+
+    .banda-pista {
+      display: inline-flex;
+      animation: desplazar 38s linear infinite;
+    }
+
+    .banda span {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      padding-right: 12px;
+    }
+
+    @keyframes desplazar {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       REJILLAS Y TARJETAS MODULARES
+       ========================================================================= */
+    .rejilla {
+      display: grid;
+      gap: 22px;
+    }
+
+    .r2 { grid-template-columns: repeat(2, 1fr); }
+    .r3 { grid-template-columns: repeat(3, 1fr); }
+    .r4 { grid-template-columns: repeat(4, 1fr); }
+    .r5 { grid-template-columns: repeat(5, 1fr); }
+
+    .pila-tarjetas {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tarjeta {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 28px;
+      box-shadow: 0 2px 10px -6px rgba(15, 27, 51, 0.12);
+    }
+
+    .tarjeta h3 {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      color: var(--noche);
+    }
+
+    .tarjeta p {
+      color: var(--gris);
+      font-size: 0.96rem;
+    }
+
+    .tarjeta.destacada {
+      background: var(--noche);
+      border-color: var(--noche);
+    }
+
+    .tarjeta.destacada h3 {
+      color: var(--oro);
+    }
+
+    .tarjeta.destacada p {
+      color: #d8deea;
+    }
+
+    /* Valores: tarjetas alineadas con acento superior de color y alta legibilidad */
+    .valores .tarjeta {
+      --c: var(--oro);
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-top: 5px solid var(--c);
+      border-radius: var(--radio);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .valores .tarjeta:nth-child(1) { --c: var(--oro); }
+    .valores .tarjeta:nth-child(2) { --c: var(--coral); }
+    .valores .tarjeta:nth-child(3) { --c: var(--turquesa); }
+    .valores .tarjeta:nth-child(4) { --c: var(--violeta); }
+    .valores .tarjeta:nth-child(5) { --c: var(--noche-2); }
+
+    .valores .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -18px rgba(15, 27, 51, 0.35);
+    }
+
+    .valores .num {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-size: 1.85rem;
+      line-height: 1;
+      color: var(--c);
+      margin-bottom: 12px;
+    }
+
+    .valores h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .valores p {
+      font-size: 0.91rem;
+      line-height: 1.55;
+    }
+
+    /* Servicios (Qué hacemos) */
+    .servicio {
+      border-left: 5px solid var(--coral);
+    }
+
+    .servicio .icono {
+      font-size: 1.9rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      color: var(--coral);
+    }
+
+    .rejilla.r2 > .servicio:nth-child(2) { border-left-color: var(--turquesa); }
+    .rejilla.r2 > .servicio:nth-child(2) .icono { color: var(--turquesa); }
+
+    .rejilla.r2 > .servicio:nth-child(3) { border-left-color: var(--violeta); }
+    .rejilla.r2 > .servicio:nth-child(3) .icono { color: var(--violeta); }
+
+    .rejilla.r2 > .servicio:nth-child(4) { border-left-color: var(--oro); }
+    .rejilla.r2 > .servicio:nth-child(4) .icono { color: var(--oro); }
+
+    .servicio:hover,
+    .proyecto:hover,
+    .persona:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -18px rgba(15, 27, 51, 0.38);
+    }
+
+    /* =========================================================================
+       2. LÍNEA DE TIEMPO
+       ========================================================================= */
+    .linea-tiempo {
+      list-style: none;
+      border-left: 2px dashed var(--oro);
+      padding-left: 28px;
+      margin-left: 8px;
+    }
+
+    .linea-tiempo li {
+      position: relative;
+      margin-bottom: 24px;
+      color: var(--texto);
+      font-size: 0.97rem;
+    }
+
+    .linea-tiempo li:last-child {
+      margin-bottom: 0;
+    }
+
+    .linea-tiempo li::before {
+      content: "✦";
+      position: absolute;
+      left: -37px;
+      top: -1px;
+      color: var(--coral);
+      font-size: 1.05rem;
+      background: var(--crema);
+      line-height: 1.2;
+    }
+
+    .linea-tiempo b {
+      color: var(--noche);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       4. PROYECTOS
+       ========================================================================= */
+    .proyecto {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proyecto .estado {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--oro-suave);
+      color: #6e5010;
+      margin-bottom: 14px;
+    }
+
+    .proyecto .mas {
+      margin-top: auto;
+      padding-top: 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--noche);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .proyecto .mas:hover {
+      color: var(--coral);
+    }
+
+    /* =========================================================================
+       5. EQUIPO
+       ========================================================================= */
+    .persona {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .foto {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: var(--oro-suave);
+      border: 2px solid rgba(217, 164, 65, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: "Fraunces", serif;
+      font-size: 1.8rem;
+      color: var(--noche);
+      object-fit: cover;
+    }
+
+    .persona h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .persona p {
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       6. REDES, ALIADOS Y MENCIONES
+       ========================================================================= */
+    .aliados {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .aliados span {
+      background: #fff;
+      border: 1px solid var(--borde);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.93rem;
+      color: var(--noche);
+    }
+
+    .mencion {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mencion:hover {
+      border-color: var(--oro);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -18px rgba(15, 27, 51, 0.35);
+    }
+
+    .mencion .fuente {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--turquesa);
+      margin-bottom: 8px;
+    }
+
+    .mencion p {
+      color: var(--noche);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    /* =========================================================================
+       FASES DE LA LUNA (GUIÑO A GALILEO GALILEI, 1610)
+       ========================================================================= */
+    .lunas {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+      padding: 32px 0;
+      background: var(--noche);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lunas span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #23345a;
+      box-shadow: inset var(--f) 0 0 0 var(--oro-suave);
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    .lunas .llena {
+      background: var(--oro-suave);
+      box-shadow: 0 0 22px rgba(243, 227, 192, 0.5);
+    }
+
+    /* =========================================================================
+       7. ENCUENTROS CTS PERÚ (SECCIÓN OSCURA)
+       ========================================================================= */
+    .oscuro {
+      background: var(--noche);
+      color: #fff;
+    }
+
+    .oscuro h2 {
+      color: #fff;
+    }
+
+    .oscuro h2 em {
+      color: var(--oro);
+    }
+
+    .oscuro .intro {
+      color: #b8c2d6;
+    }
+
+    .encuentro {
+      border: 1px solid #33456b;
+      border-radius: var(--radio);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .encuentro.destacado {
+      border-color: var(--oro);
+      background: rgba(217, 164, 65, 0.08);
+    }
+
+    .anio-enc {
+      font-family: "Fraunces", serif;
+      font-size: 3.6rem;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.2px var(--oro);
+      font-style: italic;
+    }
+
+    .encuentro.destacado .anio-enc {
+      color: var(--oro);
+      -webkit-text-stroke: 0;
+    }
+
+    .encuentro h3 {
+      color: #fff;
+      margin: 10px 0 8px;
+      font-size: 1.32rem;
+    }
+
+    .encuentro p {
+      color: #c2cce0;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .encuentro .enlaces-enc {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .encuentro a {
+      color: var(--oro);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .encuentro a:hover {
+      color: var(--oro-suave);
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       8. CONTACTO Y PIE DE PÁGINA
+       ========================================================================= */
+    .contacto-caja {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 4px 20px -10px rgba(15, 27, 51, 0.14);
+    }
+
+    .contacto-caja ul {
+      list-style: none;
+    }
+
+    .contacto-caja li {
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .contacto-caja li:last-child {
+      margin-bottom: 0;
+    }
+
+    .contacto-caja a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--noche);
+    }
+
+    .contacto-caja a:hover {
+      color: var(--coral);
+    }
+
+    footer {
+      background: var(--noche);
+      color: #9aa6bf;
+      padding: 32px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer .contenedor {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       ADAPTABILIDAD (TABLET Y MÓVIL)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .r5 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .portada-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .constelacion {
+        max-width: 400px;
+        margin: 12px auto 0;
+      }
+
+      .r3, .r4, .r5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cifras {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contacto-caja {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+
+      .lunas {
+        gap: 14px;
+        padding: 24px 0;
+      }
+
+      .lunas span {
+        width: 24px;
+        height: 24px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--noche);
+        padding: 12px 4% 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav ul.abierto {
+        display: flex;
+      }
+
+      .nav ul a {
+        display: block;
+        padding: 12px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav ul li:last-child a {
+        border-bottom: none;
+      }
+
+      .nav ul a.idioma {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .r2, .r3, .r4, .r5 {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .portada {
+        padding: 84px 0 76px;
+      }
+
+      .contacto-caja {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .banda-pista,
+      .constelacion .tw,
+      .constelacion .lineas line {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================================
+     GUÍA RÁPIDA PARA EDITAR ESTA PÁGINA EN GITHUB
+     1. Todo lo marcado con class="pendiente" (resaltado en amarillo) es un
+        dato por completar. Al completarlo, elimina el atributo class="pendiente".
+     2. Para agregar una persona o proyecto: copia un bloque <div class="tarjeta ...">
+        completo y actualiza el texto.
+     3. Guarda las fotos en la carpeta /img de tu repositorio.
+     ===================================================================== -->
+
+<header>
+  <nav class="contenedor nav" aria-label="Main navigation">
+    <!-- LOGO: sube tu logo a /img y reemplaza <span class="logo-estrella">✦</span>
+         por <img src="img/logo.png" alt="" style="height:36px"> -->
+    <a href="#inicio" class="logo"><span class="logo-estrella" aria-hidden="true">✦</span> Sidereus Nuncius</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul id="menu">
+      <li><a href="#nosotros">About</a></li>
+      <li><a href="#que-hacemos">What we do</a></li>
+      <li><a href="#proyectos">Projects</a></li>
+      <li><a href="#equipo">Team</a></li>
+      <li><a href="#encuentros">Meetings</a></li>
+      <li><a href="#contacto">Contact</a></li>
+      <li><a href="index.html" class="idioma" lang="es" hreflang="es" aria-label="Ver esta página en español">ES</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================ 1. PORTADA ============================ -->
+<section class="portada" id="inicio">
+  <div class="contenedor">
+    <div class="portada-grid">
+      <div>
+        <p class="etiqueta">We research · We mentor · We connect</p>
+        <h1>Sidereus Nuncius <span class="subtitulo">Peruvian Community of Science, Technology and Society</span></h1>
+        <p>We are a collaborative, interdisciplinary and horizontal space where the social sciences, design, the humanities, the arts, the natural sciences and technology come together to address matters of public interest.</p>
+        <div class="botones">
+          <a href="#proyectos" class="btn btn-oro">See our work</a>
+          <a href="#contacto" class="btn btn-borde">Work with us</a>
+        </div>
+      </div>
+
+      <!-- Constelación: las seis disciplinas que se encuentran en Sidereus -->
+      <svg class="constelacion" viewBox="0 0 480 440" role="img" aria-label="Constellation of disciplines: social sciences, design, humanities, arts, natural sciences and technology">
+        <g class="lineas">
+          <line x1="240" y1="215" x2="95" y2="95"/>
+          <line x1="240" y1="215" x2="320" y2="60"/>
+          <line x1="240" y1="215" x2="425" y2="185"/>
+          <line x1="240" y1="215" x2="355" y2="350"/>
+          <line x1="240" y1="215" x2="135" y2="365"/>
+          <line x1="240" y1="215" x2="50" y2="230"/>
+          <line x1="95" y1="95" x2="320" y2="60"/>
+          <line x1="320" y1="60" x2="425" y2="185"/>
+          <line x1="425" y1="185" x2="355" y2="350"/>
+          <line x1="355" y1="350" x2="135" y2="365"/>
+          <line x1="135" y1="365" x2="50" y2="230"/>
+          <line x1="50" y1="230" x2="95" y2="95"/>
+        </g>
+        <g class="orbita">
+          <circle cx="240" cy="215" r="70"/>
+          <circle cx="240" cy="215" r="120"/>
+        </g>
+        <g class="estrellas">
+          <circle class="tw" cx="95" cy="95" r="6" style="--col:var(--coral)"/>
+          <circle class="tw" cx="320" cy="60" r="6" style="--col:var(--turquesa);animation-delay:.6s"/>
+          <circle class="tw" cx="425" cy="185" r="6" style="--col:var(--violeta);animation-delay:1.2s"/>
+          <circle class="tw" cx="355" cy="350" r="6" style="--col:var(--coral);animation-delay:1.8s"/>
+          <circle class="tw" cx="135" cy="365" r="6" style="--col:var(--turquesa);animation-delay:2.4s"/>
+          <circle class="tw" cx="50" cy="230" r="6" style="--col:var(--violeta);animation-delay:3s"/>
+          <circle class="centro" cx="240" cy="215" r="13"/>
+          <circle cx="180" cy="40" r="1.5"/>
+          <circle cx="460" cy="90" r="1.2"/>
+          <circle cx="20" cy="380" r="1.4"/>
+          <circle cx="270" cy="420" r="1.2"/>
+          <circle cx="460" cy="420" r="1.6"/>
+          <circle cx="200" cy="300" r="1"/>
+        </g>
+        <g class="etiquetas">
+          <text x="95" y="72" text-anchor="middle">social sciences</text>
+          <text x="320" y="37" text-anchor="middle">design</text>
+          <text x="425" y="162" text-anchor="middle">humanities</text>
+          <text x="355" y="382" text-anchor="middle">arts</text>
+          <text x="135" y="397" text-anchor="middle">natural sciences</text>
+          <text x="50" y="262" text-anchor="middle">technology</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cifras">
+      <div><strong>2014</strong><span>social science graduates from PUCP and UNMSM come together</span></div>
+      <div><strong>2017</strong><span>formally established as a non-profit association</span></div>
+      <div><strong>3</strong><span>Peruvian STS Meetings organized (2018, 2021, 2026)</span></div>
+      <div><strong>7</strong><span>members on our current team</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Banda de disciplinas en movimiento -->
+<div class="banda" aria-hidden="true">
+  <div class="banda-pista">
+    <span>social sciences ✦ design ✦ humanities ✦ arts ✦ natural sciences ✦ technology ✦ </span>
+    <span>social sciences ✦ design ✦ humanities ✦ arts ✦ natural sciences ✦ technology ✦ </span>
+  </div>
+</div>
+
+<!-- ============================ 2. NOSOTROS ============================ -->
+<section id="nosotros">
+  <div class="contenedor">
+    <p class="etiqueta">Who we are</p>
+    <h2>We grew out of an urgent need for spaces that are <em>interdisciplinary, horizontal and collaborative</em></h2>
+    <p class="intro">In Peru, science and innovation are usually thought of only in terms of the natural sciences, engineering and economic growth. We know that the social sciences, the humanities, design and the arts have much to contribute. From our very first conversations, it was clear to us that this narrative had to change.</p>
+
+    <div class="rejilla r2">
+      <div class="pila-tarjetas">
+        <div class="tarjeta destacada">
+          <h3>Mission</h3>
+          <p>To democratize science and technology by building bridges between the social sciences, design, the humanities and the arts, on the one hand, and the natural sciences and technology, on the other. Pushing back against technical, specialized language and against academic hierarchies and barriers, we strive to make knowledge part of everyday life: accessible, interdisciplinary and at the service of people and of those who make decisions.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Vision</h3>
+          <p>Science, technology and innovation that take into account the voices of everyone involved, including people without specialized technical training and, above all, the communities most directly affected by these processes.</p>
+        </div>
+      </div>
+
+      <ul class="linea-tiempo">
+        <li><b>2014</b> — A group of social science graduates from PUCP and UNMSM come together to learn STS by doing: organizing events, attending conferences and writing their undergraduate theses.</li>
+        <li><b>2017</b> — On September 14, we formally established the association “Sidereus Nuncius. Peruvian Community of Science, Technology and Society” to give the group legal status.</li>
+        <li><b>From theory to action</b> — With collectives such as Lima Makers, we organize events where art, design and technology bring science closer to the general public.</li>
+        <li><b>2018 and 2021</b> — 1st and 2nd Peruvian STS Meetings, which brought together young researchers and connected us with international networks.</li>
+        <li><b>2026</b> — 3rd Peruvian STS Meeting (PUCP, August 26–28) and public launch of the <a href="https://sidereus-nuncius-pe.github.io/red-cts-peru/en.html">STS Peru Network</a>.</li>
+      </ul>
+    </div>
+
+    <h3 class="subseccion">Our values</h3>
+    <div class="rejilla r5 valores">
+      <div class="tarjeta"><span class="num">01</span><h3>Active democratization</h3><p>Everything we produce should be accessible, understandable and useful. Knowledge does not belong in an ivory tower.</p></div>
+      <div class="tarjeta"><span class="num">02</span><h3>Interdisciplinarity</h3><p>No problem can be tackled from a single silo: the social sciences, design, the humanities, the arts, the natural sciences and technology work together.</p></div>
+      <div class="tarjeta"><span class="num">03</span><h3>Horizontality and community</h3><p>We co-create and foster dialogue among different ways of knowing: academic expertise, practical experience and local knowledge are equally valuable.</p></div>
+      <div class="tarjeta"><span class="num">04</span><h3>Diversity and inclusion by design</h3><p>Different realities, identities and territories are the starting point of our work, not an add-on.</p></div>
+      <div class="tarjeta"><span class="num">05</span><h3>Dynamism and adaptability</h3><p>We work with agility, exchange ideas openly and cut through bureaucratic red tape.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 3. QUÉ HACEMOS ============================ -->
+<section id="que-hacemos" class="fondo-blanco">
+  <div class="contenedor">
+    <p class="etiqueta">What we do</p>
+    <h2>Research, intervention and innovation <em>with a social lens</em></h2>
+    <p class="intro">We bring the social sciences, design, the humanities and the arts together with the natural sciences and technology to address matters of public interest with rigor and in plain language.</p>
+
+    <div class="rejilla r2">
+      <div class="tarjeta servicio">
+        <div class="icono" aria-hidden="true">◐</div>
+        <h3>Applied social research</h3>
+        <p>We identify, problematize and diagnose public issues linked to innovation from an interdisciplinary perspective, drawing on systematic reviews, fieldwork, and data and public policy analysis.</p>
+      </div>
+      <div class="tarjeta servicio">
+        <div class="icono" aria-hidden="true">✳</div>
+        <h3>Training and mentoring</h3>
+        <p>Online and in-person courses, workshops and bootcamps on science, technology and society (STS), open data, governance and research methods. We also accompany people through their theses, scientific articles and projects.</p>
+      </div>
+      <div class="tarjeta servicio">
+        <div class="icono" aria-hidden="true">◎</div>
+        <h3>Knowledge partners for institutions</h3>
+        <p>We offer consulting to government agencies, companies and startups on policy briefs, data management and informed consent protocols, mixed methods (qualitative and quantitative), responsible innovation, design thinking and participatory co-creation processes.</p>
+      </div>
+      <div class="tarjeta servicio">
+        <div class="icono" aria-hidden="true">✦</div>
+        <h3>Networks and partnerships</h3>
+        <p>We convene and connect universities, research centers, Latin American and international STS networks, decision-makers and grassroots organizations.</p>
+      </div>
+    </div>
+
+    <h3 class="subseccion">Who we work with</h3>
+    <div class="rejilla r3">
+      <div class="tarjeta"><h3>Community of practice</h3><p>Students, early-career researchers and community leaders who want to research together and be recognized as creators of knowledge.</p></div>
+      <div class="tarjeta"><h3>Decision-makers</h3><p>Ministries, regional governments, innovation programs, companies, startups and research centers seeking projects with social legitimacy.</p></div>
+      <div class="tarjeta"><h3>Enablers</h3><p>International cooperation agencies, philanthropy and academic networks committed to open science, social innovation and democratic strengthening.</p></div>
+    </div>
+
+    <h3 class="subseccion">How we are organized</h3>
+    <p class="intro intro-compacta">Our work is organized into four areas:</p>
+    <div class="rejilla r4">
+      <div class="tarjeta"><h3>Research and Advocacy</h3><p>Plans and coordinates research and turns it into publications and policy advocacy.</p></div>
+      <div class="tarjeta"><h3>Partnerships</h3><p>Builds and strengthens alliances with like-minded organizations and stakeholders.</p></div>
+      <div class="tarjeta"><h3>Organizational Development</h3><p>Manages the association’s administrative, financial and team processes.</p></div>
+      <div class="tarjeta"><h3>Communications</h3><p>Designs our communication strategy and promotes public engagement with science, technology and innovation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. PROYECTOS ============================ -->
+<section id="proyectos">
+  <div class="contenedor">
+    <p class="etiqueta">Projects and initiatives</p>
+    <h2>What we are <em>working on</em></h2>
+    <p class="intro">A selection of our recent work. Find more of what we do on our <a href="https://www.instagram.com/sidereus.nuncius" target="_blank" rel="noopener">Instagram</a>.</p>
+
+    <div class="rejilla r3">
+      <div class="tarjeta proyecto">
+        <span class="estado">Published · Anthropologica</span>
+        <h3>Communities of practice and recursive publics: Lima Makers</h3>
+        <p>Ethnographic research on Lima Makers, Peru’s first makerspace, as a community of practice where technology, design and collaborative learning meet. Authors: Fernando Rivera, Guillermo Salvatierra and Sebastián Zárate. (In Spanish.)</p>
+        <a class="mas" href="https://revistas.pucp.edu.pe/index.php/anthropologica/pt_BR/article/view/27608" target="_blank" rel="noopener">Read the article →</a>
+      </div>
+      <div class="tarjeta proyecto">
+        <span class="estado">Network</span>
+        <h3>STS Peru Network</h3>
+        <p>A network bringing together researchers, students and professionals working in science and technology studies in Peru. Publicly launched in 2026.</p>
+        <a class="mas" href="https://sidereus-nuncius-pe.github.io/red-cts-peru/en.html">Meet the network’s members →</a>
+      </div>
+      <div class="tarjeta proyecto">
+        <span class="estado">Research</span>
+        <h3>STS in Peru: a systematic review</h3>
+        <p>A mapping of Peruvian STS scholarship to identify themes, actors and research gaps.</p>
+        <!-- Agregar aquí el enlace cuando esté disponible:
+        <a class="mas" href="ENLACE" target="_blank" rel="noopener">Ver más →</a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5. EQUIPO ============================ -->
+<section id="equipo" class="fondo-blanco">
+  <div class="contenedor">
+    <p class="etiqueta">Team</p>
+    <h2>The people behind <em>Sidereus</em></h2>
+    <!-- Para usar foto: sube la imagen a /img y reemplaza el círculo con iniciales por
+         <img class="foto" src="img/nombre.jpg" alt="Nombre"> -->
+
+    <div class="rejilla r4">
+      <div class="tarjeta persona">
+        <img class="foto" src="foto-sebastian-zarate.jpg" alt="Sebastián Zárate" loading="lazy">
+        <h3>Sebastián Zárate</h3>
+        <p>General Coordination</p>
+      </div>
+      <div class="tarjeta persona">
+        <img class="foto" src="foto-juan-diego-garcia.jpg" alt="Juan Diego García" loading="lazy">
+        <h3>Juan Diego García</h3>
+        <p>Research and Advocacy</p>
+      </div>
+      <div class="tarjeta persona">
+        <img class="foto" src="foto-luis-romero.jpg" alt="Luis Romero" loading="lazy">
+        <h3>Luis Romero</h3>
+        <p>Research and Advocacy</p>
+      </div>
+      <div class="tarjeta persona">
+        <div class="foto">JC</div>
+        <h3>José Castro</h3>
+        <p>Partnerships</p>
+      </div>
+      <div class="tarjeta persona">
+        <div class="foto">FR</div>
+        <h3>Fernando Rivera</h3>
+        <p>Organizational Development</p>
+      </div>
+      <div class="tarjeta persona">
+        <img class="foto" src="foto-esteban-vidal.jpg" alt="Esteban Vidal" loading="lazy">
+        <h3>Esteban Vidal</h3>
+        <p>Communications</p>
+      </div>
+      <div class="tarjeta persona">
+        <div class="foto">JM</div>
+        <h3>Josué Medina</h3>
+        <p>Treasurer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. REDES Y ALIADOS ============================ -->
+<section id="aliados">
+  <div class="contenedor">
+    <p class="etiqueta">Networks and partners</p>
+    <h2>Our <em>partners</em></h2>
+    <p class="intro">Our work is recognized by international STS networks and built together with universities and partner organizations.</p>
+    <div class="aliados">
+      <span>Society for Social Studies of Science (4S)</span>
+      <span>LASA · Health, Science and Technology Section</span>
+      <span>ESOCITE</span>
+      <span>STS Chile Network</span>
+      <span>STS Ecuador Network</span>
+      <span>Pontifical Catholic University of Peru (PUCP)</span>
+      <span>Rooted Futures Lab</span>
+      <span>Lima Makers</span>
+    </div>
+
+    <h3 class="subseccion">In the news</h3>
+    <div class="rejilla r3">
+      <a class="tarjeta mencion" href="https://members.4sonline.org/news_archive_headlines.php?org_id=4S&snc=901515#34325659" target="_blank" rel="noopener">
+        <span class="fuente">4S · Society for Social Studies of Science</span>
+        <h3>First STS Peruvian Meeting: «Resuming the Debate»</h3>
+        <p>Read on the 4S website →</p>
+      </a>
+      <a class="tarjeta mencion" href="https://members.4sonline.org/news_archive_headlines.php?org_id=4S&snc=901515#34475965" target="_blank" rel="noopener">
+        <span class="fuente">4S · Society for Social Studies of Science</span>
+        <h3>Second Peruvian STS Meeting</h3>
+        <p>Read on the 4S website →</p>
+      </a>
+      <a class="tarjeta mencion" href="https://cts-chile.cl/weblog/2018/05/29/cts-peru/" target="_blank" rel="noopener">
+        <span class="fuente">STS Chile Network · 2018</span>
+        <h3>STS Peru</h3>
+        <p>Read on the STS Chile blog →</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Separador visual: Fases de la luna (Galileo Galilei, Sidereus Nuncius, 1610) -->
+<div class="lunas" aria-hidden="true">
+  <span style="--f:-7px"></span>
+  <span style="--f:-15px"></span>
+  <span style="--f:-24px"></span>
+  <span style="--f:0px" class="llena"></span>
+  <span style="--f:24px"></span>
+  <span style="--f:15px"></span>
+  <span style="--f:7px"></span>
+</div>
+
+<!-- ============================ 7. ENCUENTROS CTS PERÚ ============================ -->
+<section id="encuentros" class="oscuro">
+  <div class="contenedor">
+    <p class="etiqueta">Peruvian STS Meetings</p>
+    <h2>Peru’s meeting point for <em>science and technology studies</em></h2>
+    <p class="intro">Since 2018, we have brought together researchers, students, professionals and decision-makers to discuss how science and technology are transforming Peruvian society.</p>
+
+    <div class="rejilla r3">
+      <div class="encuentro destacado">
+        <span class="anio-enc">2026</span>
+        <h3>3rd Peruvian STS Meeting</h3>
+        <p>August 26–28 · Department of Social Sciences, PUCP, Lima · Hybrid</p>
+        <p>An international academic forum and the public launch of the STS Peru Network, with six panels: power, politics and democratic innovation; environmental justice, biodiversity and local knowledge; technologies of (in)security, digital surveillance and human rights; digital divide and education; artificial intelligence, data sovereignty and platforms in the Global South; and health, interculturality and medical pluralism.</p>
+        <p>Co-organized with PUCP’s Master’s Program in Anthropology and Graduate School, and Rooted Futures Lab. Supported by Ética en Diseño PUCP, ESOCITE, LASA’s Health, Science and Technology Section and Driven Media.</p>
+        <div class="enlaces-enc">
+          <a href="https://4sonline.org/news_manager.php?page=44392" target="_blank" rel="noopener">See the call on 4S →</a>
+        </div>
+      </div>
+
+      <div class="encuentro">
+        <span class="anio-enc">2021</span>
+        <h3>2nd Peruvian STS Meeting</h3>
+        <p>Online edition, during the pandemic</p>
+        <p>Two themes: science communication and scientific culture, and governance of science, technology and innovation. It brought academia together with practitioners, civil society organizations and Peruvian scholars based in the US, Argentina and the UK.</p>
+        <p>Plenary talks by Bruce Lewenstein (Cornell), Gloria Baigorrotegui (Universidad de Santiago de Chile) and Marco Rinaldi (CONCYTEC). Organized with Ciencia Ciudadana Perú, Serendipity and Cientificospe.</p>
+        <div class="enlaces-enc">
+          <a href="https://bit.ly/2Wnpkac" target="_blank" rel="noopener">Watch day 1 →</a> &nbsp;·&nbsp; <a href="https://bit.ly/3DdXrlN" target="_blank" rel="noopener">Watch day 2 →</a>
+        </div>
+      </div>
+
+      <div class="encuentro">
+        <span class="anio-enc">2018</span>
+        <h3>1st Peruvian STS Meeting</h3>
+        <p>September 19–21 · Faculty of Social Sciences, PUCP, Lima · Endorsed by ESOCITE</p>
+        <p><em>“Resuming the Debate: Rethinking Challenges of Traced Paths.”</em> Peru’s first forum devoted to STS, with sessions on gender, health, new technologies, the institutionalization of science, public policy, science communication and ethics.</p>
+        <p>Scholars from Chile, Ecuador, Colombia and Brazil took part, with a keynote by Belén Albornoz (STS Ecuador) and the participation of Francisco Sagasti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 8. CONTACTO ============================ -->
+<section id="contacto">
+  <div class="contenedor">
+    <div class="contacto-caja">
+      <div>
+        <p class="etiqueta">Contact</p>
+        <h2>Let’s work <em>together</em></h2>
+        <p style="color:var(--gris)">Have a project, a call for proposals or an idea that could use social research on science and technology? Write to us.</p>
+      </div>
+      <ul>
+        <li>✉️ <a href="mailto:sidereusnuncius.pe@gmail.com">sidereusnuncius.pe@gmail.com</a></li>
+        <li>📷 <a href="https://www.instagram.com/sidereus.nuncius" target="_blank" rel="noopener">@sidereus.nuncius</a></li>
+        <li>📍 Lima, Peru</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <span>© <span id="anio"></span> Sidereus Nuncius · Peruvian Community of Science, Technology and Society · Non-profit association · Lima, Peru</span>
+    <span>✦ Science, technology and society</span>
+  </div>
+</footer>
+
+<script>
+  // Año automático en el pie de página
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Control accesible del menú móvil
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+
+  function cerrarMenu() {
+    menu.classList.remove('abierto');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Open navigation menu');
+  }
+
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const abierto = menu.classList.toggle('abierto');
+    menuBtn.setAttribute('aria-expanded', String(abierto));
+    menuBtn.setAttribute('aria-label', abierto ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  menu.querySelectorAll('a').forEach((enlace) => {
+    enlace.addEventListener('click', cerrarMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (menu.classList.contains('abierto') && !menu.contains(e.target) && e.target !== menuBtn) {
+      cerrarMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('abierto')) {
+      cerrarMenu();
+      menuBtn.focus();
+    }
+  });
+</script>
+</body>
+</html>
